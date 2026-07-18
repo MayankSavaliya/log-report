@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784374384.3758726,
+            "stop": 1784374384.420098
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0011880950000886514,
+                "start": 1784374384.3980732,
+                "stop": 1784374384.4014325,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_is_valid_json_with_exact_keys",
+                "status": "passed",
+                "duration": 0.0005398879998210759,
+                "start": 1784374384.4017906,
+                "stop": 1784374384.403546,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009049509999385918,
+                "start": 1784374384.403752,
+                "stop": 1784374384.4150398,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests_correct():\n        \"\"\"instruction.md criterion 3: total_requests equals the number of requests in access.log.\"\"\"\n        expected_total, _, _ = _expected_values()\n        with open(REPORT_PATH) as f:\n            data = json.load(f)\n>       assert data[\"total_requests\"] == expected_total, (\n            f\"expected total_requests={expected_total}, got {data['total_requests']}\"\n        )\nE       AssertionError: expected total_requests=6, got 7\nE       assert 7 == 6\n\n/tests/test_outputs.py:47: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_correct",
+                "status": "passed",
+                "duration": 0.0009823250002227724,
+                "start": 1784374384.4154818,
+                "stop": 1784374384.4177864,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_correct",
+                "status": "passed",
+                "duration": 0.00044011000022692315,
+                "start": 1784374384.4180088,
+                "stop": 1784374384.4192693,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

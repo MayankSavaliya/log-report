@@ -1,0 +1,80 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784374142.1615736,
+            "stop": 1784374142.2433052
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009734809998462879,
+                "start": 1784374142.2087553,
+                "stop": 1784374142.2215834,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_exists():\n        \"\"\"instruction.md criterion 1: /app/report.json exists.\"\"\"\n>       assert REPORT_PATH.exists(), \"no report.json found at /app/report.json\"\nE       AssertionError: no report.json found at /app/report.json\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:29: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_report_is_valid_json_with_exact_keys",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006078870001147152,
+                "start": 1784374142.2219326,
+                "stop": 1784374142.2263846,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_is_valid_json_with_exact_keys():\n        \"\"\"instruction.md criterion 2: valid JSON with exactly the three required keys, no others.\"\"\"\n>       with open(REPORT_PATH) as f:\n             ^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:34: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008218439998017857,
+                "start": 1784374142.226717,
+                "stop": 1784374142.23182,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests_correct():\n        \"\"\"instruction.md criterion 3: total_requests equals the number of requests in access.log.\"\"\"\n        expected_total, _, _ = _expected_values()\n>       with open(REPORT_PATH) as f:\n             ^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:45: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007198460000381601,
+                "start": 1784374142.2320743,
+                "stop": 1784374142.2360506,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_unique_ips_correct():\n        \"\"\"instruction.md criterion 4: unique_ips equals the number of distinct client IPs in access.log.\"\"\"\n        _, expected_unique_ips, _ = _expected_values()\n>       with open(REPORT_PATH) as f:\n             ^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:55: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007779880002090067,
+                "start": 1784374142.2362988,
+                "stop": 1784374142.2417269,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_top_path_correct():\n        \"\"\"instruction.md criterion 5: top_path equals the most frequently requested path in access.log.\"\"\"\n        _, _, expected_top_path = _expected_values()\n>       with open(REPORT_PATH) as f:\n             ^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:65: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}
